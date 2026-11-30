@@ -32,6 +32,7 @@ interface ContenidoInicio {
     precioEtiqueta: string; // la cifra sale de NEGOCIO.tour.precio
     horario: string;
     sinReserva: string;
+    salidas: string;
     duracion: string;
     taza: string;
     idiomas: string;
@@ -117,6 +118,7 @@ export const inicio = {
       precioEtiqueta: 'por persona · Menores de 7 años, gratis',
       horario: 'Todos los días, de 9:00 a. m. a 4:00 p. m.',
       sinReserva: 'No necesitas reserva: llega dentro del horario',
+      salidas: 'Los recorridos salen por orden de llegada, según la disponibilidad de los guías',
       duracion: 'Dura una hora y 15 minutos',
       taza: 'Disfruta de una taza de café al finalizar el tour',
       idiomas: 'En español o inglés',
@@ -218,6 +220,7 @@ export const inicio = {
       precioEtiqueta: 'per person · Free for children under 7',
       horario: 'Every day, 9:00 a.m. to 4:00 p.m.',
       sinReserva: 'No booking needed: just come during opening hours',
+      salidas: 'Tours leave in order of arrival, depending on guide availability',
       duracion: 'Lasts 1 hour and 15 minutes',
       taza: 'Enjoy a cup of coffee at the end of the tour',
       idiomas: 'In Spanish or English',

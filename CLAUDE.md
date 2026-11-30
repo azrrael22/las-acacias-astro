@@ -55,6 +55,8 @@ El dominio debe estar verificado en GitHub (perfil → Settings → Pages) con e
 
 El Coffee Tour no se reserva: los visitantes llegan dentro del horario (todos los días, 9:00 a. m. – 4:00 p. m.). En textos, CTA, `aria-label` y mensajes prellenados de WhatsApp nunca ofrecer "reservar" o "agendar" el tour; el WhatsApp de la finca es para información y preguntas ("Escríbenos", "Pregúntanos"). Para la tienda de café, WhatsApp sí se usa para enviar el pedido.
 
+Los recorridos salen por orden de llegada y según la disponibilidad de los guías. El idioma de cada salida lo decide quien llegó primero, no el tamaño del grupo: si a las 9:00 llega una persona que lo quiere en inglés y a las 9:02 tres en español, el primer tour es en inglés. La página solo muestra la regla (`tour.salidas`), sin el ejemplo.
+
 El precio del tour (COP por persona) está en `NEGOCIO.tour.precio` (`src/data/contacto.ts`); la etiqueta de la tarifa, la duración y las formas de pago están en `src/i18n/inicio.ts`. El café del final se describe como «una taza de café al finalizar el tour», no como «degustación».
 
 ### Dirección visual: editorial de finca
