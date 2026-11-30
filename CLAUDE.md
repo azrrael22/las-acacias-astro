@@ -55,6 +55,8 @@ El dominio debe estar verificado en GitHub (perfil → Settings → Pages) con e
 
 El Coffee Tour no se reserva: los visitantes llegan dentro del horario (todos los días, 9:00 a. m. – 4:00 p. m.). En textos, CTA, `aria-label` y mensajes prellenados de WhatsApp nunca ofrecer "reservar" o "agendar" el tour; el WhatsApp de la finca es para información y preguntas ("Escríbenos", "Pregúntanos"). Para la tienda de café, WhatsApp sí se usa para enviar el pedido.
 
+El precio del tour (COP por persona) está en `NEGOCIO.tour.precio` (`src/data/contacto.ts`); la etiqueta de la tarifa, la duración y las formas de pago están en `src/i18n/inicio.ts`. El café del final se describe como «una taza de café al finalizar el tour», no como «degustación».
+
 ### Dirección visual: editorial de finca
 
 - Tipografía: **Fraunces** para titulares (su itálica marca el énfasis: `<em>` dentro de `.titulo-seccion` o `.hero-titular`), **Figtree** para interfaz y texto, y **Great Vibes** solo en el logotipo y la firma del footer. Se declaran en `fonts` de `astro.config.mjs` (API de fuentes de Astro: se descargan de Google en el build y se sirven desde el sitio; Fraunces pide el eje `opsz`) y `tokens.css` las usa como `var(--font-*)`. No vuelvas a enlazar `fonts.googleapis.com`.

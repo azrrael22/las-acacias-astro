@@ -29,9 +29,13 @@ interface ContenidoInicio {
     rotulo: string;
     titulo: string;
     entrada: string;
+    precioEtiqueta: string; // la cifra sale de NEGOCIO.tour.precio
     horario: string;
     sinReserva: string;
+    duracion: string;
+    taza: string;
     idiomas: string;
+    pago: string;
     distancia: string;
     comoLlegar: string;
     whatsapp: string;
@@ -110,9 +114,13 @@ export const inicio = {
       rotulo: 'Coffee Tour',
       titulo: 'Visítanos en <em>la finca</em>',
       entrada: 'Recorre con nosotros el cultivo, el beneficio y el tueste del café, y conoce de cerca el trabajo de una finca familiar.',
+      precioEtiqueta: 'por persona · Menores de 7 años, gratis',
       horario: 'Todos los días, de 9:00 a. m. a 4:00 p. m.',
       sinReserva: 'No necesitas reserva: llega dentro del horario',
+      duracion: 'Dura una hora y 15 minutos',
+      taza: 'Disfruta de una taza de café al finalizar el tour',
       idiomas: 'En español o inglés',
+      pago: 'Efectivo, tarjeta, Nequi, Daviplata o transferencia',
       distancia: 'A 3,5 km de la plaza de Salento',
       comoLlegar: 'Cómo llegar',
       whatsapp: 'Pregúntanos por WhatsApp',
@@ -207,9 +215,13 @@ export const inicio = {
       rotulo: 'Coffee Tour',
       titulo: 'Visit us <em>at the farm</em>',
       entrada: 'Walk with us through the growing, processing and roasting of our coffee, and see up close the work of a family farm.',
+      precioEtiqueta: 'per person · Free for children under 7',
       horario: 'Every day, 9:00 a.m. to 4:00 p.m.',
       sinReserva: 'No booking needed: just come during opening hours',
+      duracion: 'Lasts 1 hour and 15 minutes',
+      taza: 'Enjoy a cup of coffee at the end of the tour',
       idiomas: 'In Spanish or English',
+      pago: 'Cash, card, Nequi, Daviplata or bank transfer',
       distancia: "3.5 km from Salento's main square",
       comoLlegar: 'Getting here',
       whatsapp: 'Ask us on WhatsApp',

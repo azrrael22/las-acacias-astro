@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
-import { buildWhatsAppURL } from '../../data/contacto';
+import { NEGOCIO, buildWhatsAppURL } from '../../data/contacto';
 import { srcsetFoto, SIZES_MITAD, SIZES_TERCIO } from '../../data/fotos';
+import { formatPrice } from '../../data/products';
 import { negocioJsonLd } from '../../data/schema';
 import { getLangFromUrl, langStaticPaths, localizePath } from '../../i18n';
 import { inicio } from '../../i18n/inicio';
@@ -111,10 +112,17 @@ const mapaURL = `https://maps.google.com/maps?saddr=Plaza+de+Salento,+Quind%C3%A
         <h2 class="titulo-seccion" id="tour-titulo" set:html={t.tour.titulo} />
         <p class="entrada">{t.tour.entrada}</p>
       </div>
+      <p class="dato">
+        <span class="dato-cifra">{formatPrice(NEGOCIO.tour.precio, lang)}</span>
+        <span class="dato-etiqueta">{t.tour.precioEtiqueta}</span>
+      </p>
       <ul class="lista-iconos">
         <li><Icon name="clock" size={20} />{t.tour.horario}</li>
         <li><Icon name="check" size={20} />{t.tour.sinReserva}</li>
+        <li><Icon name="timer" size={20} />{t.tour.duracion}</li>
+        <li><Icon name="coffee" size={20} />{t.tour.taza}</li>
         <li><Icon name="languages" size={20} />{t.tour.idiomas}</li>
+        <li><Icon name="wallet" size={20} />{t.tour.pago}</li>
         <li><Icon name="map-pin" size={20} /><span>{t.tour.distancia} · <a href="#como-llegar">{t.tour.comoLlegar}</a></span></li>
       </ul>
       <div class="acciones">
