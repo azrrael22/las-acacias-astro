@@ -461,6 +461,27 @@
   grid-area: remove;
   justify-self: end;
 }
+.cart-clear-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--alto-control);
+  margin-top: var(--space-sm);
+  margin-left: auto;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-control);
+  background: none;
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--fs-sm);
+  color: var(--color-medio);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+.cart-clear-btn:hover { color: var(--color-error); }
+.cart-clear-btn[hidden] { display: none; }
 
 .empty-cart-message {
   display: flex;

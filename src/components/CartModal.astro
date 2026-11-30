@@ -35,6 +35,11 @@ const u = ui[getLangFromUrl(Astro.url)].carrito;
       <!-- Lista de productos (se renderiza en el cliente) -->
       <div id="cart-items-container" class="cart-items"></div>
 
+      <button id="cart-clear-btn" class="cart-clear-btn" type="button" hidden>
+        <Icon name="trash-2" size={16} />
+        {u.vaciar}
+      </button>
+
       <!-- Carrito vacío -->
       <div id="empty-cart-message" class="empty-cart-message">
         <Icon name="shopping-bag" size={24} />
@@ -63,6 +68,7 @@ const u = ui[getLangFromUrl(Astro.url)].carrito;
     getCartTotal, 
     updateCartItemQuantity, 
     removeFromCart, 
+    clearCart,
     setCustomerName,
     getCustomerName,
     CART_UPDATED_EVENT,
@@ -83,6 +89,7 @@ const u = ui[getLangFromUrl(Astro.url)].carrito;
   const overlay = modal?.querySelector('.cart-overlay');
   const closeBtn = document.getElementById('cart-close-btn');
   const itemsContainer = document.getElementById('cart-items-container');
+  const clearBtn = document.getElementById('cart-clear-btn');
   const emptyMessage = document.getElementById('empty-cart-message');
   const totalAmountEl = document.getElementById('cart-total-amount');
   const customerNameInput = document.getElementById('customer-name') as HTMLInputElement;
@@ -135,6 +142,7 @@ const u = ui[getLangFromUrl(Astro.url)].carrito;
     const isEmpty = cart.items.length === 0;
     itemsContainer.style.display = isEmpty ? 'none' : '';
     emptyMessage.style.display = isEmpty ? '' : 'none';
+    if (clearBtn) clearBtn.hidden = isEmpty;
 
     // Renderizar items
     itemsContainer.innerHTML = cart.items.map(item => {
@@ -243,6 +251,18 @@ const u = ui[getLangFromUrl(Astro.url)].carrito;
     if (customerNameError) customerNameError.textContent = '';
     this.classList.remove('error');
     this.removeAttribute('aria-invalid');
+  });
+
+  // Vaciar el carrito
+  clearBtn?.addEventListener('click', () => {
+    if (!confirm(t.whatsapp.confirmarVaciar)) return;
+
+    clearCart();
+    // clearCart() también borra el nombre: se conserva el que está escrito
+    setCustomerName(customerNameInput?.value ?? '');
+    clearErrors();
+    // El botón queda oculto: el foco pasa a un control visible del panel
+    closeBtn?.focus();
   });
 
   // Botón de checkout
