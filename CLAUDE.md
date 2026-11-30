@@ -21,6 +21,10 @@ No hay suite de tests ni linter configurado en este proyecto. La única verifica
 
 GitHub Pages con dominio propio `www.acaciascoffeefarm.com`: cada push a `master` dispara `.github/workflows/deploy.yml` (`withastro/action` → `actions/deploy-pages`). El dominio vive en dos sitios que deben coincidir: `site` en `astro.config.mjs` y `public/CNAME`. El sitio se sirve en la raíz del dominio, por eso no hay `base` y las rutas absolutas (`/Imagenes/...`, `localizePath()`) funcionan tal cual. `package-lock.json` se versiona: el CI lo necesita.
 
+La rama `dev` se publica aparte, sin dominio propio, en Cloudflare Pages (proyecto conectado al repo, con `dev` como rama de producción y las vistas previas desactivadas): un repositorio solo admite un sitio de GitHub Pages, así que desplegar `dev` con Actions reemplazaría a producción. `public/_headers` solo lo interpreta Cloudflare y pone `noindex` en `*.pages.dev`; GitHub Pages lo ignora. No añadas un dominio personalizado al proyecto de Cloudflare Pages.
+
+El dominio debe estar verificado en GitHub (perfil → Settings → Pages) con el TXT `_github-pages-challenge-azrrael22` en Cloudflare DNS, y ese registro no se borra: sin verificación, otra cuenta puede reclamar el dominio si se quita de Settings → Pages.
+
 ## Architecture
 
 - **Astro puro**, sin framework de UI (React/Vue/etc.) y sin integraciones en `astro.config.mjs`. Toda la interactividad del lado del cliente vive en bloques `<script>` dentro de los `.astro` (ver `src/components/CartModal.astro`), tipados con TypeScript inline.

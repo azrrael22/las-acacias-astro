@@ -1,0 +1,7 @@
+# Solo lo lee Cloudflare Pages (copia de la rama dev): que los buscadores no la indexen.
+# GitHub Pages lo ignora, así que no afecta a www.acaciascoffeefarm.com.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
