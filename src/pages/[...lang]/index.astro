@@ -24,7 +24,10 @@ const preguntaTourURL = buildWhatsAppURL(t.mensajes.preguntaTour);
 const tiendaURL = localizePath('/cafe-origen/', lang);
 // Datos estructurados del negocio (LocalBusiness + TouristAttraction) y del sitio
 const jsonLd = Astro.site ? negocioJsonLd(lang, Astro.site) : undefined;
-const mapaURL = `https://maps.google.com/maps?saddr=Plaza+de+Salento,+Quind%C3%ADo,+Colombia&daddr=Las+Acacias+Coffee+Farm,+Palestina,+Salento,+Quind%C3%ADo&hl=${lang}&output=embed`;
+// Plaza de Bolívar de Salento. Va en coordenadas porque Google interpreta el texto
+// «Plaza de Salento» como la carretera «Vía A Salento»
+const PLAZA_SALENTO = '4.6372361,-75.5698171';
+const mapaURL = `https://maps.google.com/maps?saddr=${PLAZA_SALENTO}&daddr=Las+Acacias+Coffee+Farm,+Palestina,+Salento,+Quind%C3%ADo&hl=${lang}&output=embed`;
 ---
 <BaseLayout title={t.title} jsonLd={jsonLd}>
 
