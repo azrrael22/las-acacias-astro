@@ -26,6 +26,7 @@ export interface CartItem {
 export interface Cart {
   items: CartItem[];
   customerName?: string;
+  updatedAt?: number; // Último cambio (ms): de aquí sale la caducidad
 }
 
 // ============================================
@@ -35,15 +36,30 @@ export interface Cart {
 const CART_STORAGE_KEY = 'las-acacias-cart';
 // El número de WhatsApp vive en src/data/contacto.ts
 
+// El carrito se vacía (nombre incluido) tras este tiempo sin cambios
+const CART_TTL_MS = 60 * 60 * 1000; // 1 hora
+
 // Evento personalizado para notificar cambios en el carrito
 export const CART_UPDATED_EVENT = 'cart:updated';
+
+// Se emite además de cart:updated cuando el carrito caduca
+export const CART_EXPIRED_EVENT = 'cart:expired';
 
 // ============================================
 // FUNCIONES PRINCIPALES
 // ============================================
 
 /**
- * Obtener el carrito actual desde localStorage
+ * Tiempo que le queda al carrito antes de caducar (0 o menos: ya caducó).
+ * Un carrito sin fecha, de antes de que existiera la caducidad, se da por caducado.
+ */
+function getTimeLeft(cart: Cart): number {
+  return (cart.updatedAt ?? 0) + CART_TTL_MS - Date.now();
+}
+
+/**
+ * Obtener el carrito actual desde localStorage.
+ * Si ya caducó, lo borra y avisa a la UI.
  */
 export function getCart(): Cart {
   if (typeof window === 'undefined') {
@@ -57,6 +73,16 @@ export function getCart(): Cart {
     }
 
     const cart: Cart = JSON.parse(storedCart);
+
+    if (getTimeLeft(cart) <= 0) {
+      // Se borra antes de avisar: los listeners vuelven a leer el carrito
+      localStorage.removeItem(CART_STORAGE_KEY);
+      window.dispatchEvent(new CustomEvent(CART_EXPIRED_EVENT));
+      window.dispatchEvent(new CustomEvent(CART_UPDATED_EVENT, {
+        detail: { items: [] }
+      }));
+      return { items: [] };
+    }
     
     // Hidratar los items con la información del producto
     cart.items = cart.items.map(item => ({
@@ -84,7 +110,8 @@ function saveCart(cart: Cart): void {
         productId: item.productId,
         quantity: item.quantity
       })),
-      customerName: cart.customerName
+      customerName: cart.customerName,
+      updatedAt: Date.now()
     };
 
     localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartToSave));
@@ -182,6 +209,40 @@ export function setCustomerName(name: string): void {
 export function getCustomerName(): string {
   const cart = getCart();
   return cart.customerName || '';
+}
+
+/**
+ * Vaciar el carrito a tiempo aunque la página siga abierta.
+ * Se llama una sola vez por página.
+ */
+export function watchCartExpiry(): void {
+  let timer: number | undefined;
+
+  const schedule = () => {
+    window.clearTimeout(timer);
+    const cart = getCart();
+    // Sin fecha no hay nada guardado
+    if (cart.updatedAt === undefined) return;
+    timer = window.setTimeout(schedule, getTimeLeft(cart));
+  };
+
+  window.addEventListener(CART_UPDATED_EVENT, schedule);
+
+  // En segundo plano los temporizadores se frenan: se revisa al volver
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') schedule();
+  });
+
+  // Cambios hechos en otra pestaña (la clave es null si se borró todo)
+  window.addEventListener('storage', (e) => {
+    if (e.key === CART_STORAGE_KEY || e.key === null) {
+      window.dispatchEvent(new CustomEvent(CART_UPDATED_EVENT, {
+        detail: getCart()
+      }));
+    }
+  });
+
+  schedule();
 }
 
 // ============================================

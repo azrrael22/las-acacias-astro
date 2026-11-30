@@ -18,7 +18,7 @@ const u = ui[getLangFromUrl(Astro.url)].carrito;
 </button>
 
 <script>
-  import { getCartCount, CART_UPDATED_EVENT } from '../scripts/cart';
+  import { getCartCount, watchCartExpiry, CART_UPDATED_EVENT } from '../scripts/cart';
   import { getDocumentLang } from '../i18n';
   import { ui } from '../i18n/ui';
 
@@ -36,6 +36,7 @@ const u = ui[getLangFromUrl(Astro.url)].carrito;
 
     updateCartBadge();
     window.addEventListener(CART_UPDATED_EVENT, updateCartBadge);
+    watchCartExpiry();
 
     // CartModal escucha este evento
     cartButton.addEventListener('click', () => {

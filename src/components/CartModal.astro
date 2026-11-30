@@ -72,6 +72,7 @@ const u = ui[getLangFromUrl(Astro.url)].carrito;
     setCustomerName,
     getCustomerName,
     CART_UPDATED_EVENT,
+    CART_EXPIRED_EVENT,
     formatPrice 
   } from '../scripts/cart';
   import { iconSvg } from '../scripts/icons';
@@ -244,9 +245,18 @@ const u = ui[getLangFromUrl(Astro.url)].carrito;
     }
   });
 
+  // Al caducar se borra también el nombre (la lista se repinta con cart:updated)
+  window.addEventListener(CART_EXPIRED_EVENT, () => {
+    if (customerNameInput) customerNameInput.value = '';
+    clearErrors();
+  });
+
   // Guardar nombre del cliente
   customerNameInput?.addEventListener('input', function(this: HTMLInputElement) {
-    setCustomerName(this.value);
+    const nombre = this.value;
+    setCustomerName(nombre);
+    // Si el carrito caducó justo al escribir, el campo se vació: se repone
+    if (this.value !== nombre) this.value = nombre;
     // Limpiar error al escribir
     if (customerNameError) customerNameError.textContent = '';
     this.classList.remove('error');

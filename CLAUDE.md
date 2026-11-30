@@ -47,8 +47,9 @@ El dominio debe estar verificado en GitHub (perfil → Settings → Pages) con e
 
 ### Tienda y carrito
 
-- `src/scripts/cart.ts` guarda en `localStorage` (`las-acacias-cart`) solo `{ productId, quantity }` y `customerName`. Al leer, rehidrata cada ítem con `getProductById()` de `products.ts` y descarta los ids que ya no existen: cambiar el `id` de un producto lo saca de los carritos guardados.
-- Los componentes de la tienda no se importan entre sí; se comunican con `CustomEvent` en `window`: `cart:updated` (`CART_UPDATED_EVENT`, lo emite cada escritura del carrito; repintan `FloatingCartButton` y `CartModal`), `cart:open` (botón flotante → `CartModal`) y `cart:checkout` (`CartModal` → `WhatsAppModal`, con `{ customerName }`). `WhatsAppModal` cierra el panel del carrito emitiendo `cart:close`, que él mismo escucha para cerrar `#cart-modal` por id.
+- `src/scripts/cart.ts` guarda en `localStorage` (`las-acacias-cart`) solo `{ productId, quantity }`, `customerName` y `updatedAt`. Al leer, rehidrata cada ítem con `getProductById()` de `products.ts` y descarta los ids que ya no existen: cambiar el `id` de un producto lo saca de los carritos guardados.
+- El carrito caduca tras 1 hora sin cambios (`CART_TTL_MS`) y se borra con el nombre incluido. Cada escritura renueva `updatedAt`; abrir el panel o recargar, no. `getCart()` lo borra al leerlo caducado y `watchCartExpiry()` (lo llama `FloatingCartButton`) lo hace con la página abierta y sincroniza las pestañas.
+- Los componentes de la tienda no se importan entre sí; se comunican con `CustomEvent` en `window`: `cart:updated` (`CART_UPDATED_EVENT`, lo emite cada escritura del carrito; repintan `FloatingCartButton` y `CartModal`), `cart:expired` (`CART_EXPIRED_EVENT`, además de `cart:updated` al caducar; `CartModal` limpia el nombre), `cart:open` (botón flotante → `CartModal`) y `cart:checkout` (`CartModal` → `WhatsAppModal`, con `{ customerName }`). `WhatsAppModal` cierra el panel del carrito emitiendo `cart:close`, que él mismo escucha para cerrar `#cart-modal` por id.
 - No hay backend ni pagos: el pedido es un mensaje prellenado (`generateWhatsAppMessage(nombre, lang)`) que se abre con `buildWhatsAppURL()`.
 
 ### Contenido: Coffee Tour sin reservas
