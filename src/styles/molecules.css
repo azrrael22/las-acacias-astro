@@ -92,6 +92,43 @@
   gap: var(--space-md) var(--space-xl);
 }
 
+/* --- .menu-whatsapp (botón que despliega los números de la finca) --- */
+.menu-whatsapp { position: relative; }
+.menu-whatsapp > summary { list-style: none; }
+.menu-whatsapp > summary::-webkit-details-marker { display: none; }
+.menu-whatsapp-flecha { transition: transform var(--transition); }
+.menu-whatsapp[open] .menu-whatsapp-flecha { transform: rotate(180deg); }
+.menu-whatsapp-lista {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + var(--space-sm));
+  left: 0;
+  min-width: 100%;
+  padding: var(--space-xs);
+  list-style: none;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radius-control);
+  box-shadow: var(--sombra-flotante);
+  scroll-margin-block: var(--space-md);
+}
+.menu-whatsapp-opcion {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--alto-control);
+  padding-inline: var(--space-ms);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-base);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--color-oscuro);
+  text-decoration: none;
+  transition: background-color var(--transition);
+}
+.menu-whatsapp-opcion .icon { color: var(--color-verde); }
+.menu-whatsapp-opcion:hover { background-color: var(--color-superficie-alta); }
+
 /* --- .dato (cifra grande + etiqueta) --- */
 .dato {
   display: flex;

@@ -16,7 +16,6 @@ interface ContenidoInicio {
     titular: string[]; // una línea por <span>
     descripcion: string;
     whatsapp: string;
-    whatsappAria: string;
     tienda: string;
     imagenAlt: string;
   };
@@ -40,7 +39,6 @@ interface ContenidoInicio {
     distancia: string;
     comoLlegar: string;
     whatsapp: string;
-    whatsappAria: string;
   };
   tienda: { rotulo: string; titulo: string; entrada: string; cta: string };
   comoLlegar: { rotulo: string; titulo: string; entrada: string; mapaTitulo: string };
@@ -74,7 +72,6 @@ export const inicio = {
       titular: ['Vive el café', '<em>desde la semilla</em>', 'hasta la taza'],
       descripcion: 'Una finca cafetera familiar en la cordillera central colombiana. Recorre el cultivo, el beneficio y el tueste con nosotros, y llévate a casa un café cosechado y procesado a mano.',
       whatsapp: 'Escríbenos por WhatsApp',
-      whatsappAria: 'Escríbenos por WhatsApp (se abre en una pestaña nueva)',
       tienda: 'Comprar café de origen',
       imagenAlt: 'Visitante recolectando café con un canasto entre los cafetos de la finca',
     },
@@ -126,7 +123,6 @@ export const inicio = {
       distancia: 'A 3,5 km de la plaza de Salento',
       comoLlegar: 'Cómo llegar',
       whatsapp: 'Pregúntanos por WhatsApp',
-      whatsappAria: 'Pregúntanos por WhatsApp (se abre en una pestaña nueva)',
     },
     tienda: {
       rotulo: 'Café de origen',
@@ -176,7 +172,6 @@ export const inicio = {
       titular: ['Experience coffee', '<em>from seed</em>', 'to cup'],
       descripcion: "A family-run coffee farm in the Colombian Andes. Walk with us through the growing, processing and roasting, and take home coffee picked and processed by hand.",
       whatsapp: 'Message us on WhatsApp',
-      whatsappAria: 'Message us on WhatsApp (opens in a new tab)',
       tienda: 'Buy single-origin coffee',
       imagenAlt: "Visitor picking coffee with a basket among the farm's coffee plants",
     },
@@ -228,7 +223,6 @@ export const inicio = {
       distancia: "3.5 km from Salento's main square",
       comoLlegar: 'Getting here',
       whatsapp: 'Ask us on WhatsApp',
-      whatsappAria: 'Ask us on WhatsApp (opens in a new tab)',
     },
     tienda: {
       rotulo: 'Single-origin coffee',

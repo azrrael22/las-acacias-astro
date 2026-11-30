@@ -9,10 +9,10 @@
 export const WHATSAPP_NUMBER = '573175336091'; // ← EDITAR NÚMERO DE WHATSAPP AQUÍ
 
 /**
- * Construir URL de WhatsApp para un mensaje dado
+ * Construir URL de WhatsApp para un mensaje dado (por defecto, al número principal)
  */
-export function buildWhatsAppURL(message: string): string {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+export function buildWhatsAppURL(message: string, numero: string = WHATSAPP_NUMBER): string {
+  return `https://wa.me/${numero}?text=${encodeURIComponent(message)}`;
 }
 
 /** Datos del negocio. Usa siempre el mismo nombre que en Google, Instagram y Facebook */

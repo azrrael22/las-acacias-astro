@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
-import { NEGOCIO, buildWhatsAppURL } from '../../data/contacto';
+import MenuWhatsApp from '../../components/MenuWhatsApp.astro';
+import { NEGOCIO } from '../../data/contacto';
 import { srcsetFoto, SIZES_MITAD, SIZES_TERCIO } from '../../data/fotos';
 import { formatPrice } from '../../data/products';
 import { negocioJsonLd } from '../../data/schema';
@@ -18,9 +19,6 @@ const lang = getLangFromUrl(Astro.url);
 const t = inicio[lang];
 const u = ui[lang];
 
-// El tour no se reserva: WhatsApp es para pedir información o resolver dudas
-const infoURL = buildWhatsAppURL(t.mensajes.info);
-const preguntaTourURL = buildWhatsAppURL(t.mensajes.preguntaTour);
 const tiendaURL = localizePath('/cafe-origen/', lang);
 // Datos estructurados del negocio (LocalBusiness + TouristAttraction) y del sitio
 const jsonLd = Astro.site ? negocioJsonLd(lang, Astro.site) : undefined;
@@ -40,13 +38,7 @@ const mapaURL = `https://maps.google.com/maps?saddr=${PLAZA_SALENTO}&daddr=Las+A
       </h1>
       <p class="hero-descripcion">{t.hero.descripcion}</p>
       <div class="acciones">
-        <a href={infoURL}
-           class="btn btn-primario btn-lg"
-           target="_blank" rel="noopener noreferrer"
-           aria-label={t.hero.whatsappAria}>
-          <Icon name="message-circle" />
-          {t.hero.whatsapp}
-        </a>
+        <MenuWhatsApp etiqueta={t.hero.whatsapp} mensaje={t.mensajes.info} />
         <a href={tiendaURL} class="enlace-flecha">
           {t.hero.tienda}
           <Icon name="arrow-right" />
@@ -130,13 +122,8 @@ const mapaURL = `https://maps.google.com/maps?saddr=${PLAZA_SALENTO}&daddr=Las+A
         <li><Icon name="map-pin" size={20} /><span>{t.tour.distancia} · <a href="#como-llegar">{t.tour.comoLlegar}</a></span></li>
       </ul>
       <div class="acciones">
-        <a href={preguntaTourURL}
-           class="btn btn-primario btn-lg"
-           target="_blank" rel="noopener noreferrer"
-           aria-label={t.tour.whatsappAria}>
-          <Icon name="message-circle" />
-          {t.tour.whatsapp}
-        </a>
+        {/* El tour no se reserva: WhatsApp es para pedir información o resolver dudas */}
+        <MenuWhatsApp etiqueta={t.tour.whatsapp} mensaje={t.mensajes.preguntaTour} />
       </div>
     </div>
   </section>

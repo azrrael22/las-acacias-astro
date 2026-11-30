@@ -1,0 +1,69 @@
+---
+// Botón de WhatsApp que despliega los números de la finca (estilos en molecules.css).
+// Cada número abre su propio chat con el mismo mensaje prellenado.
+import Icon from './Icon.astro';
+import { NEGOCIO, buildWhatsAppURL, formatTelefono } from '../data/contacto';
+import { getLangFromUrl } from '../i18n';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  etiqueta: string;
+  mensaje: string;
+}
+
+const { etiqueta, mensaje } = Astro.props;
+const u = ui[getLangFromUrl(Astro.url)].footer;
+---
+<details class="menu-whatsapp">
+  <summary class="btn btn-primario btn-lg">
+    <Icon name="message-circle" />
+    {etiqueta}
+    <Icon name="chevron-down" class="menu-whatsapp-flecha" />
+  </summary>
+  <ul class="menu-whatsapp-lista">
+    {NEGOCIO.telefonos.map(numero => (
+      <li>
+        <a href={buildWhatsAppURL(mensaje, numero)}
+           class="menu-whatsapp-opcion"
+           target="_blank" rel="noopener noreferrer"
+           aria-label={u.whatsappAria(formatTelefono(numero))}>
+          <Icon name="phone" />
+          {formatTelefono(numero)}
+        </a>
+      </li>
+    ))}
+  </ul>
+</details>
+
+<script>
+  // Sin JS el menú abre y cierra con el propio <details>; esto añade los demás cierres
+  document.querySelectorAll<HTMLDetailsElement>('.menu-whatsapp').forEach((menu) => {
+    const boton = menu.querySelector('summary');
+    const lista = menu.querySelector('.menu-whatsapp-lista');
+    const cerrar = () => { menu.open = false; };
+
+    menu.addEventListener('toggle', () => {
+      // Con el botón al borde inferior de la pantalla, la lista quedaría oculta
+      if (menu.open) lista?.scrollIntoView({ block: 'nearest' });
+    });
+
+    lista?.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('a')) cerrar();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!menu.contains(e.target as Node)) cerrar();
+    });
+
+    menu.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !menu.open) return;
+      cerrar();
+      boton?.focus();
+    });
+
+    // relatedTarget es null al pulsar un enlace en Safari: ahí no hay que cerrar
+    menu.addEventListener('focusout', (e) => {
+      if (e.relatedTarget && !menu.contains(e.relatedTarget as Node)) cerrar();
+    });
+  });
+</script>
