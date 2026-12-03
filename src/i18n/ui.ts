@@ -8,7 +8,7 @@ import type { Lang } from './index';
 
 const es = {
   meta: {
-    description: 'Coffee tour en una finca cafetera familiar a 3,5 km de Salento, Quindío. Todos los días de 9:00 a. m. a 4:00 p. m., sin reserva. Café de origen 100% manual.',
+    description: 'Tour de café en una finca cafetera familiar a 3,5 km de Salento, Quindío. Todos los días de 9:00 a. m. a 4:00 p. m., sin reserva, en español o inglés.',
     ogLocale: 'es_CO',
     ogImagenAlt: 'Perro de la finca mirando los cafetales en ladera de Las Acacias, en Salento',
   },
@@ -101,7 +101,7 @@ const es = {
 
 const en: typeof es = {
   meta: {
-    description: 'Coffee tour at a family-run farm 3.5 km from Salento, Quindío, Colombia. Open daily 9:00 a.m. to 4:00 p.m., no booking needed. 100% handcrafted coffee.',
+    description: 'Coffee tour at a family-run farm 3.5 km from Salento, Quindío, Colombia. Open daily 9:00 a.m. to 4:00 p.m., no booking needed, in English or Spanish.',
     ogLocale: 'en_US',
     ogImagenAlt: 'The farm dog looking out over the hillside coffee fields of Las Acacias, in Salento',
   },

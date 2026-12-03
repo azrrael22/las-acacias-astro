@@ -20,8 +20,8 @@ interface ContenidoCafeOrigen {
 
 export const cafeOrigen = {
   es: {
-    title: 'Café de origen · Las Acacias Coffee Farm · Salento',
-    description: 'Compra nuestro café 100% artesanal cultivado en Salento, Quindío. Disponible en grano y molido, diferentes presentaciones. Envíos a toda Colombia.',
+    title: 'Comprar café de Salento, Quindío · Las Acacias Coffee Farm',
+    description: 'Café 100% artesanal cosechado y procesado a mano en nuestra finca de Salento, Quindío. En grano o molido, varias presentaciones. Envíos a toda Colombia.',
     hero: {
       rotulo: 'Tienda · Salento · Quindío',
       titular: ['Café de origen', '<em>Las Acacias</em>'],
@@ -35,8 +35,8 @@ export const cafeOrigen = {
   },
 
   en: {
-    title: 'Single-origin coffee · Las Acacias Coffee Farm · Salento',
-    description: 'Buy our 100% handcrafted coffee, grown in Salento, Quindío. Available whole bean or ground, in several sizes. Shipping across Colombia.',
+    title: 'Buy coffee from Salento, Colombia · Las Acacias Coffee Farm',
+    description: 'Coffee handpicked and processed by hand on our family farm in Salento, Quindío. Whole bean or ground, in several sizes. Shipping across Colombia.',
     hero: {
       rotulo: 'Shop · Salento · Quindío',
       titular: ['Single-origin', 'coffee', '<em>from Las Acacias</em>'],
