@@ -246,8 +246,9 @@
   height: var(--logo-hero);
 }
 
-/* ---- .productos-seccion ---- */
-.productos-seccion {
+/* ---- .productos-seccion y .origen (02 El origen: encabezado + franja de cifras) ---- */
+.productos-seccion,
+.origen {
   display: flex;
   flex-direction: column;
   gap: var(--space-3xl);

@@ -25,8 +25,9 @@ const u = ui[lang];
   <!-- ORGANISMO: Hero de la Tienda -->
   <section class="hero hero--tienda" id="tienda">
     <div class="hero-texto">
-      <p class="rotulo">{t.hero.rotulo}</p>
+      {/* El rótulo va dentro del <h1> para que el titular lleve «Café de Salento · Quindío» */}
       <h1 class="hero-titular">
+        <span class="rotulo hero-rotulo">{t.hero.rotulo}</span>
         {t.hero.titular.map(linea => <span set:html={linea} />)}
       </h1>
       <p class="hero-descripcion">{t.hero.descripcion}</p>
@@ -65,6 +66,23 @@ const u = ui[lang];
         <ProductCard product={product} />
       ))}
     </div>
+  </section>
+
+  <!-- ORGANISMO: Origen (02 El origen) -->
+  <section class="origen section-inner" aria-labelledby="origen-titulo">
+    <div class="encabezado-seccion" data-revelar>
+      <p class="rotulo"><span class="rotulo-num">02</span>{t.origen.rotulo}</p>
+      <h2 class="titulo-seccion" id="origen-titulo" set:html={t.origen.titulo} />
+      <p class="entrada">{t.origen.entrada}</p>
+    </div>
+    <ul class="datos-finca" data-revelar>
+      {t.origen.datos.map(dato => (
+        <li class="dato">
+          <span class="dato-cifra">{dato.cifra}</span>
+          <span class="dato-etiqueta">{dato.etiqueta}</span>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <!-- Componentes del carrito -->
