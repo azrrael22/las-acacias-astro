@@ -71,6 +71,13 @@
   color: var(--color-oscuro);
 }
 .hero-titular > span { display: block; }
+/* El rótulo va dentro del <h1> (palabra clave) pero conserva su aspecto de rótulo:
+   no hereda la letra ni el interletrado del titular, y su margen repone el gap de .hero-texto */
+.hero-titular > .hero-rotulo {
+  font-family: var(--fuente-cuerpo);
+  letter-spacing: normal;
+  margin-bottom: var(--space-lg);
+}
 .hero-titular em {
   font-style: italic;
   font-weight: 400;
@@ -192,8 +199,9 @@
   gap: var(--space-xl);
 }
 
-/* ---- .como-llegar (04) ---- */
-.como-llegar {
+/* ---- .como-llegar (04) y .preguntas (05): encabezado + rejilla de dos columnas ---- */
+.como-llegar,
+.preguntas {
   display: flex;
   flex-direction: column;
   gap: var(--space-3xl);
@@ -212,7 +220,8 @@
   height: 100%;
   border: none;
 }
-.como-llegar-grid {
+.como-llegar-grid,
+.preguntas-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-2xl) var(--space-3xl);

@@ -7,12 +7,14 @@ import type { Lang } from './index';
 
 interface Paso { src: string; alt: string; titulo: string; texto: string }
 interface Transporte { icono: string; titulo: string; texto: string }
+/** `{precio}` en la respuesta se sustituye por NEGOCIO.tour.precio con formatPrice() */
+interface Pregunta { pregunta: string; respuesta: string }
 
 interface ContenidoInicio {
   title: string;
   mensajes: { info: string; preguntaTour: string };
   hero: {
-    rotulo: string;
+    rotulo: string;    // va dentro del <h1>, antes del titular: lleva la palabra clave
     titular: string[]; // una línea por <span>
     descripcion: string;
     whatsapp: string;
@@ -43,6 +45,8 @@ interface ContenidoInicio {
   tienda: { rotulo: string; titulo: string; entrada: string; cta: string };
   comoLlegar: { rotulo: string; titulo: string; entrada: string; mapaTitulo: string };
   transportes: Transporte[];
+  // Solo repiten datos ya publicados en la página; sin FAQPage (ver src/data/schema.ts)
+  preguntas: { rotulo: string; titulo: string; lista: Pregunta[] };
 }
 
 const fotos = {
@@ -68,7 +72,7 @@ export const inicio = {
       preguntaTour: 'Hola, tengo una pregunta sobre el Coffee Tour en Las Acacias',
     },
     hero: {
-      rotulo: 'Salento · Quindío · 1.850 m s. n. m.',
+      rotulo: 'Coffee tour en Salento · Quindío',
       titular: ['Vive el café', '<em>desde la semilla</em>', 'hasta la taza'],
       descripcion: 'Una finca cafetera familiar en la cordillera central colombiana. Recorre el cultivo, el beneficio y el tueste con nosotros, y llévate a casa un café cosechado y procesado a mano.',
       whatsapp: 'Escríbenos por WhatsApp',
@@ -158,6 +162,32 @@ export const inicio = {
         texto: 'Desde Salento, toma la vía que pasa junto al cementerio y continúa por la misma carretera durante aproximadamente 3 kilómetros, sin tomar desvíos. Nos encontrarás al costado derecho de la vía. Además, el recorrido cuenta con una señalización clara y visible que facilita la llegada a la finca.',
       },
     ],
+    preguntas: {
+      rotulo: 'Antes de tu visita',
+      titulo: 'Lo que más <em>nos preguntan</em>',
+      lista: [
+        {
+          pregunta: '¿Hay que reservar el coffee tour?',
+          respuesta: 'No. Llega cualquier día entre las 9:00 a. m. y las 4:00 p. m. Los recorridos salen por orden de llegada, según la disponibilidad de los guías.',
+        },
+        {
+          pregunta: '¿Cuánto cuesta y cómo se paga?',
+          respuesta: '{precio} por persona; los menores de 7 años entran gratis. Puedes pagar en efectivo, con tarjeta, por Nequi o por transferencia.',
+        },
+        {
+          pregunta: '¿Cuánto dura el tour y en qué idioma es?',
+          respuesta: 'Dura una hora y 15 minutos, en español o en inglés. Recorres el cultivo, el beneficio y el tueste, y al finalizar el tour disfrutas de una taza de café.',
+        },
+        {
+          pregunta: '¿Cómo llego desde Salento?',
+          respuesta: 'La finca está a 3,5 km de la plaza de Salento: una hora caminando, casi todo en descenso. También puedes llegar en Jeep Willys, a caballo o en carro.',
+        },
+        {
+          pregunta: '¿Puedo llevarme café de la finca?',
+          respuesta: 'Sí. Nuestro café de origen viene en grano o molido, en varias presentaciones, y lo enviamos a toda Colombia: haces el pedido por WhatsApp.',
+        },
+      ],
+    },
   },
 
   en: {
@@ -168,7 +198,7 @@ export const inicio = {
       preguntaTour: 'Hi, I have a question about the Coffee Tour at Las Acacias',
     },
     hero: {
-      rotulo: 'Salento · Quindío · 1,850 m above sea level',
+      rotulo: 'Coffee tour in Salento · Colombia',
       titular: ['Experience coffee', '<em>from seed</em>', 'to cup'],
       descripcion: "A family-run coffee farm in the Colombian Andes. Walk with us through the growing, processing and roasting, and take home coffee picked and processed by hand.",
       whatsapp: 'Message us on WhatsApp',
@@ -258,5 +288,31 @@ export const inicio = {
         texto: "From Salento, take the road that runs past the cemetery and stay on it for about 3 kilometers, without turning off. You'll find us on the right-hand side of the road. The way is clearly signposted all the way to the farm.",
       },
     ],
+    preguntas: {
+      rotulo: 'Before you visit',
+      titulo: 'What people <em>ask us most</em>',
+      lista: [
+        {
+          pregunta: 'Do I need to book the coffee tour?',
+          respuesta: 'No booking needed. Come any day between 9:00 a.m. and 4:00 p.m. Tours leave in order of arrival, depending on guide availability.',
+        },
+        {
+          pregunta: 'How much does it cost, and how can I pay?',
+          respuesta: '{precio} per person; children under 7 are free. You can pay in cash, by card, with Nequi or by bank transfer.',
+        },
+        {
+          pregunta: 'How long is the tour, and in what language?',
+          respuesta: "It lasts 1 hour and 15 minutes, in Spanish or English. You'll walk through the growing, processing and roasting, and enjoy a cup of coffee at the end of the tour.",
+        },
+        {
+          pregunta: 'How do I get there from Salento?',
+          respuesta: "The farm is 3.5 km from Salento's main square: about an hour's walk, mostly downhill. You can also come by Willys Jeep, on horseback or by car.",
+        },
+        {
+          pregunta: 'Can I take coffee home from the farm?',
+          respuesta: 'Yes. Our single-origin coffee comes whole bean or ground, in several sizes, and we ship across Colombia: just order through WhatsApp.',
+        },
+      ],
+    },
   },
 } satisfies Record<Lang, ContenidoInicio>;

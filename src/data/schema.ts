@@ -2,11 +2,14 @@
 // DATOS ESTRUCTURADOS (JSON-LD) — Las Acacias Coffee Farm
 // ============================================
 // Se pintan en <head> con la prop `jsonLd` de BaseLayout.astro.
-// Los datos salen de src/data/contacto.ts para que coincidan con el footer.
+// Los datos salen de src/data/contacto.ts para que coincidan con el footer; el precio,
+// de NEGOCIO.tour.precio, y las formas de pago, de los textos de la portada (inicio.ts).
 // No usar Product en /cafe-origen/ (Google no lo usa en páginas de listado)
 // ni FAQPage (ya no da resultados enriquecidos).
 
 import { NEGOCIO, formatTelefono } from './contacto';
+import { formatPrice } from './products';
+import { inicio } from '../i18n/inicio';
 import { ui } from '../i18n/ui';
 import type { Lang } from '../i18n';
 
@@ -47,6 +50,12 @@ export function negocioJsonLd(lang: Lang, site: URL) {
           opens: NEGOCIO.horario.abre,
           closes: NEGOCIO.horario.cierra,
         }],
+        // Precio del Coffee Tour por persona; con «COP» en los dos idiomas para que la moneda no sea ambigua
+        priceRange: formatPrice(NEGOCIO.tour.precio, 'en'),
+        currenciesAccepted: 'COP',
+        paymentAccepted: inicio[lang].tour.pago,
+        isAccessibleForFree: false,
+        publicAccess: true,
         availableLanguage: ['es', 'en'],
         sameAs: [NEGOCIO.instagram.url, NEGOCIO.facebook.url],
       },

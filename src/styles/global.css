@@ -101,6 +101,7 @@
   .datos-finca { gap: var(--space-lg) var(--space-md); }
   .proceso-grid,
   .como-llegar-grid,
+  .preguntas-grid,
   .productos-grid { grid-template-columns: 1fr; }
   .proceso-grid { gap: var(--space-3xl); }
   .proceso-grid > .paso:nth-child(2) { margin-top: 0; }
