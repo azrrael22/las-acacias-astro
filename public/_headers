@@ -1,5 +1,6 @@
-# Solo lo lee Cloudflare Pages (copia de la rama dev): que los buscadores no la indexen.
-# GitHub Pages lo ignora, así que no afecta a www.acaciascoffeefarm.com.
+# Lo leen los dos proyectos de Cloudflare Pages (las-acacias ← master y las-acacias-dev ← dev).
+# Las reglas solo tocan las direcciones *.pages.dev, para que los buscadores no las indexen;
+# el dominio propio (www.acaciascoffeefarm.com) no lleva noindex.
 https://:project.pages.dev/*
   X-Robots-Tag: noindex
 

@@ -89,7 +89,7 @@ const es = {
     errorNombre: 'Por favor ingresa tu nombre',
     errorVacio: 'Tu carrito está vacío. Agrega productos antes de continuar',
   },
-  // 404.astro muestra los dos idiomas a la vez: GitHub Pages sirve el mismo 404.html para todo
+  // 404.astro muestra los dos idiomas a la vez: Cloudflare Pages sirve el mismo 404.html para todo
   error404: {
     title: 'Página no encontrada · Las Acacias Coffee Farm',
     description: 'La página que buscas no existe o cambió de dirección.',
