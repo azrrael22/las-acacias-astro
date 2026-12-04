@@ -4,7 +4,7 @@ import Icon from '../components/Icon.astro';
 import { localizePath } from '../i18n';
 import { ui } from '../i18n/ui';
 
-// GitHub Pages sirve dist/404.html para cualquier ruta que no existe, también bajo /en/:
+// Cloudflare Pages sirve dist/404.html para cualquier ruta que no existe, también bajo /en/:
 // por eso la página muestra el aviso en los dos idiomas. Lleva noindex.
 const es = ui.es.error404;
 const en = ui.en.error404;

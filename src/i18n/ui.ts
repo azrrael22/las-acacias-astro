@@ -66,6 +66,7 @@ const es = {
     quitarUno: (producto: string) => `Quitar uno de ${producto}`,
     agregarUno: (producto: string) => `Agregar uno de ${producto}`,
     eliminar: (producto: string) => `Eliminar ${producto}`,
+    vaciar: 'Vaciar carrito',
     errorNombre: 'Escribe tu nombre para enviar el pedido',
     errorVacio: 'Tu carrito está vacío',
   },
@@ -88,7 +89,7 @@ const es = {
     errorNombre: 'Por favor ingresa tu nombre',
     errorVacio: 'Tu carrito está vacío. Agrega productos antes de continuar',
   },
-  // 404.astro muestra los dos idiomas a la vez: GitHub Pages sirve el mismo 404.html para todo
+  // 404.astro muestra los dos idiomas a la vez: Cloudflare Pages sirve el mismo 404.html para todo
   error404: {
     title: 'Página no encontrada · Las Acacias Coffee Farm',
     description: 'La página que buscas no existe o cambió de dirección.',
@@ -159,6 +160,7 @@ const en: typeof es = {
     quitarUno: (producto: string) => `Remove one ${producto}`,
     agregarUno: (producto: string) => `Add one more ${producto}`,
     eliminar: (producto: string) => `Remove ${producto}`,
+    vaciar: 'Empty cart',
     errorNombre: 'Enter your name to send the order',
     errorVacio: 'Your cart is empty',
   },

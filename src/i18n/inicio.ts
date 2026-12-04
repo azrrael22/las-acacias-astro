@@ -16,7 +16,6 @@ interface ContenidoInicio {
     titular: string[]; // una línea por <span>
     descripcion: string;
     whatsapp: string;
-    whatsappAria: string;
     tienda: string;
     imagenAlt: string;
   };
@@ -29,13 +28,17 @@ interface ContenidoInicio {
     rotulo: string;
     titulo: string;
     entrada: string;
+    precioEtiqueta: string; // la cifra sale de NEGOCIO.tour.precio
     horario: string;
     sinReserva: string;
+    salidas: string;
+    duracion: string;
+    taza: string;
     idiomas: string;
+    pago: string;
     distancia: string;
     comoLlegar: string;
     whatsapp: string;
-    whatsappAria: string;
   };
   tienda: { rotulo: string; titulo: string; entrada: string; cta: string };
   comoLlegar: { rotulo: string; titulo: string; entrada: string; mapaTitulo: string };
@@ -69,7 +72,6 @@ export const inicio = {
       titular: ['Vive el café', '<em>desde la semilla</em>', 'hasta la taza'],
       descripcion: 'Una finca cafetera familiar en la cordillera central colombiana. Recorre el cultivo, el beneficio y el tueste con nosotros, y llévate a casa un café cosechado y procesado a mano.',
       whatsapp: 'Escríbenos por WhatsApp',
-      whatsappAria: 'Escríbenos por WhatsApp (se abre en una pestaña nueva)',
       tienda: 'Comprar café de origen',
       imagenAlt: 'Visitante recolectando café con un canasto entre los cafetos de la finca',
     },
@@ -110,13 +112,17 @@ export const inicio = {
       rotulo: 'Coffee Tour',
       titulo: 'Visítanos en <em>la finca</em>',
       entrada: 'Recorre con nosotros el cultivo, el beneficio y el tueste del café, y conoce de cerca el trabajo de una finca familiar.',
+      precioEtiqueta: 'por persona · Menores de 7 años, gratis',
       horario: 'Todos los días, de 9:00 a. m. a 4:00 p. m.',
       sinReserva: 'No necesitas reserva: llega dentro del horario',
+      salidas: 'Los recorridos salen por orden de llegada, según la disponibilidad de los guías',
+      duracion: 'Dura una hora y 15 minutos',
+      taza: 'Disfruta de una taza de café al finalizar el tour',
       idiomas: 'En español o inglés',
+      pago: 'Efectivo, tarjeta, Nequi o transferencia',
       distancia: 'A 3,5 km de la plaza de Salento',
       comoLlegar: 'Cómo llegar',
       whatsapp: 'Pregúntanos por WhatsApp',
-      whatsappAria: 'Pregúntanos por WhatsApp (se abre en una pestaña nueva)',
     },
     tienda: {
       rotulo: 'Café de origen',
@@ -166,7 +172,6 @@ export const inicio = {
       titular: ['Experience coffee', '<em>from seed</em>', 'to cup'],
       descripcion: "A family-run coffee farm in the Colombian Andes. Walk with us through the growing, processing and roasting, and take home coffee picked and processed by hand.",
       whatsapp: 'Message us on WhatsApp',
-      whatsappAria: 'Message us on WhatsApp (opens in a new tab)',
       tienda: 'Buy single-origin coffee',
       imagenAlt: "Visitor picking coffee with a basket among the farm's coffee plants",
     },
@@ -207,13 +212,17 @@ export const inicio = {
       rotulo: 'Coffee Tour',
       titulo: 'Visit us <em>at the farm</em>',
       entrada: 'Walk with us through the growing, processing and roasting of our coffee, and see up close the work of a family farm.',
+      precioEtiqueta: 'per person · Free for children under 7',
       horario: 'Every day, 9:00 a.m. to 4:00 p.m.',
       sinReserva: 'No booking needed: just come during opening hours',
+      salidas: 'Tours leave in order of arrival, depending on guide availability',
+      duracion: 'Lasts 1 hour and 15 minutes',
+      taza: 'Enjoy a cup of coffee at the end of the tour',
       idiomas: 'In Spanish or English',
+      pago: 'Cash, card, Nequi or bank transfer',
       distancia: "3.5 km from Salento's main square",
       comoLlegar: 'Getting here',
       whatsapp: 'Ask us on WhatsApp',
-      whatsappAria: 'Ask us on WhatsApp (opens in a new tab)',
     },
     tienda: {
       rotulo: 'Single-origin coffee',

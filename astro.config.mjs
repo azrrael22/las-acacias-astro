@@ -3,10 +3,11 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-  // Dominio de GitHub Pages (debe coincidir con public/CNAME)
+  // Dominio de producción: el dominio personalizado del proyecto de Cloudflare Pages
+  // de master (las-acacias); si cambia, hay que cambiarlo en los dos sitios
   site: 'https://www.acaciascoffeefarm.com',
 
-  // GitHub Pages sirve cada página como carpeta (/cafe-origen/) y redirige con un 301
+  // Cloudflare Pages sirve cada página como carpeta (/cafe-origen/) y redirige con un 308
   // si falta la barra: los enlaces internos la llevan siempre
   trailingSlash: 'always',
 

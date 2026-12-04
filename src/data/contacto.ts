@@ -9,10 +9,10 @@
 export const WHATSAPP_NUMBER = '573175336091'; // ← EDITAR NÚMERO DE WHATSAPP AQUÍ
 
 /**
- * Construir URL de WhatsApp para un mensaje dado
+ * Construir URL de WhatsApp para un mensaje dado (por defecto, al número principal)
  */
-export function buildWhatsAppURL(message: string): string {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+export function buildWhatsAppURL(message: string, numero: string = WHATSAPP_NUMBER): string {
+  return `https://wa.me/${numero}?text=${encodeURIComponent(message)}`;
 }
 
 /** Datos del negocio. Usa siempre el mismo nombre que en Google, Instagram y Facebook */
@@ -31,6 +31,9 @@ export const NEGOCIO = {
   telefonos: [WHATSAPP_NUMBER, '573104638585'],
   /** Coffee Tour: todos los días, sin reserva */
   horario: { abre: '09:00', cierra: '16:00' },
+  /** Coffee Tour: precio por persona en COP, desde los 7 años (los menores de 7 entran gratis;
+   *  ese texto está en src/i18n/inicio.ts) */
+  tour: { precio: 42000 }, // ← EDITAR PRECIO DEL TOUR AQUÍ
   instagram: { url: 'https://instagram.com/las_acacias_coffee_farm', usuario: '@las_acacias_coffee_farm' },
   facebook: { url: 'https://facebook.com/LasAcaciasCoffee', nombre: 'Las Acacias Coffee' },
   // TODO: cuando se confirme la ficha de Google Business Profile, añadir aquí sus

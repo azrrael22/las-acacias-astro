@@ -95,6 +95,9 @@
   .hero-descripcion,
   .encabezado-seccion .entrada { font-size: var(--fs-base); }
 
+  /* Con dos íconos y el texto en una línea, el botón no cabe a 320px con su padding normal */
+  .menu-whatsapp > summary { padding-inline: var(--space-ms); }
+
   .datos-finca { gap: var(--space-lg) var(--space-md); }
   .proceso-grid,
   .como-llegar-grid,

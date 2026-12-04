@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
-import { buildWhatsAppURL } from '../../data/contacto';
+import MenuWhatsApp from '../../components/MenuWhatsApp.astro';
+import { NEGOCIO } from '../../data/contacto';
 import { srcsetFoto, SIZES_MITAD, SIZES_TERCIO } from '../../data/fotos';
+import { formatPrice } from '../../data/products';
 import { negocioJsonLd } from '../../data/schema';
 import { getLangFromUrl, langStaticPaths, localizePath } from '../../i18n';
 import { inicio } from '../../i18n/inicio';
@@ -17,13 +19,13 @@ const lang = getLangFromUrl(Astro.url);
 const t = inicio[lang];
 const u = ui[lang];
 
-// El tour no se reserva: WhatsApp es para pedir información o resolver dudas
-const infoURL = buildWhatsAppURL(t.mensajes.info);
-const preguntaTourURL = buildWhatsAppURL(t.mensajes.preguntaTour);
 const tiendaURL = localizePath('/cafe-origen/', lang);
 // Datos estructurados del negocio (LocalBusiness + TouristAttraction) y del sitio
 const jsonLd = Astro.site ? negocioJsonLd(lang, Astro.site) : undefined;
-const mapaURL = `https://maps.google.com/maps?saddr=Plaza+de+Salento,+Quind%C3%ADo,+Colombia&daddr=Las+Acacias+Coffee+Farm,+Palestina,+Salento,+Quind%C3%ADo&hl=${lang}&output=embed`;
+// Plaza de Bolívar de Salento. Va en coordenadas porque Google interpreta el texto
+// «Plaza de Salento» como la carretera «Vía A Salento»
+const PLAZA_SALENTO = '4.6372361,-75.5698171';
+const mapaURL = `https://maps.google.com/maps?saddr=${PLAZA_SALENTO}&daddr=Las+Acacias+Coffee+Farm,+Palestina,+Salento,+Quind%C3%ADo&hl=${lang}&output=embed`;
 ---
 <BaseLayout title={t.title} jsonLd={jsonLd}>
 
@@ -36,13 +38,7 @@ const mapaURL = `https://maps.google.com/maps?saddr=Plaza+de+Salento,+Quind%C3%A
       </h1>
       <p class="hero-descripcion">{t.hero.descripcion}</p>
       <div class="acciones">
-        <a href={infoURL}
-           class="btn btn-primario btn-lg"
-           target="_blank" rel="noopener noreferrer"
-           aria-label={t.hero.whatsappAria}>
-          <Icon name="message-circle" />
-          {t.hero.whatsapp}
-        </a>
+        <MenuWhatsApp etiqueta={t.hero.whatsapp} mensaje={t.mensajes.info} />
         <a href={tiendaURL} class="enlace-flecha">
           {t.hero.tienda}
           <Icon name="arrow-right" />
@@ -111,20 +107,23 @@ const mapaURL = `https://maps.google.com/maps?saddr=Plaza+de+Salento,+Quind%C3%A
         <h2 class="titulo-seccion" id="tour-titulo" set:html={t.tour.titulo} />
         <p class="entrada">{t.tour.entrada}</p>
       </div>
+      <p class="dato">
+        <span class="dato-cifra">{formatPrice(NEGOCIO.tour.precio, lang)}</span>
+        <span class="dato-etiqueta">{t.tour.precioEtiqueta}</span>
+      </p>
       <ul class="lista-iconos">
         <li><Icon name="clock" size={20} />{t.tour.horario}</li>
         <li><Icon name="check" size={20} />{t.tour.sinReserva}</li>
+        <li><Icon name="users" size={20} />{t.tour.salidas}</li>
+        <li><Icon name="timer" size={20} />{t.tour.duracion}</li>
+        <li><Icon name="coffee" size={20} />{t.tour.taza}</li>
         <li><Icon name="languages" size={20} />{t.tour.idiomas}</li>
+        <li><Icon name="wallet" size={20} />{t.tour.pago}</li>
         <li><Icon name="map-pin" size={20} /><span>{t.tour.distancia} · <a href="#como-llegar">{t.tour.comoLlegar}</a></span></li>
       </ul>
       <div class="acciones">
-        <a href={preguntaTourURL}
-           class="btn btn-primario btn-lg"
-           target="_blank" rel="noopener noreferrer"
-           aria-label={t.tour.whatsappAria}>
-          <Icon name="message-circle" />
-          {t.tour.whatsapp}
-        </a>
+        {/* El tour no se reserva: WhatsApp es para pedir información o resolver dudas */}
+        <MenuWhatsApp etiqueta={t.tour.whatsapp} mensaje={t.mensajes.preguntaTour} />
       </div>
     </div>
   </section>
