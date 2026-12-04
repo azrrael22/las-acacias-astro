@@ -118,7 +118,7 @@
   gap: var(--space-sm);
   min-height: var(--alto-control);
   padding-inline: var(--space-ms);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xs);
   font-size: var(--fs-base);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -126,7 +126,7 @@
   text-decoration: none;
   transition: background-color var(--transition);
 }
-.menu-whatsapp-opcion .icon { color: var(--color-verde); }
+.menu-whatsapp-opcion .icon { color: var(--color-tenue); }
 .menu-whatsapp-opcion:hover { background-color: var(--color-superficie-alta); }
 
 /* --- .dato (cifra grande + etiqueta) --- */
@@ -203,14 +203,15 @@
   display: flex;
   align-items: center;
   gap: var(--space-ms);
-  min-height: var(--space-4xl);
+  min-height: var(--space-3xl);
   padding-block: var(--space-ms);
   border-bottom: 1px solid var(--color-linea);
   font-size: var(--fs-base);
   line-height: 1.5;
   color: var(--color-oscuro);
 }
-.lista-iconos .icon { color: var(--color-verde); }
+/* Los íconos toman el tono de su texto: el verde queda para las acciones */
+.lista-iconos .icon { color: var(--color-tenue); }
 .lista-iconos a {
   color: inherit;
   text-decoration: underline;
@@ -289,7 +290,12 @@
   flex-direction: column;
   gap: var(--space-xs);
 }
+/* Filas de 40px en las dos columnas (las de Contacto ya lo miden por el enlace),
+   para que las primeras líneas de Visítanos y Contacto queden a la misma altura */
 .footer-col-info li {
+  display: flex;
+  align-items: center;
+  min-height: var(--alto-control-sm);
   font-size: var(--fs-sm);
   color: var(--color-footer-texto);
   line-height: 1.6;
