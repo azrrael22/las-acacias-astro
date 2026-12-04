@@ -20,6 +20,8 @@ const t = inicio[lang];
 const u = ui[lang];
 
 const tiendaURL = localizePath('/cafe-origen/', lang);
+// Precio del tour (sección 02 y la respuesta con `{precio}` de la sección 05)
+const precioTour = formatPrice(NEGOCIO.tour.precio, lang);
 // Datos estructurados del negocio (LocalBusiness + TouristAttraction) y del sitio
 const jsonLd = Astro.site ? negocioJsonLd(lang, Astro.site) : undefined;
 // Plaza de Bolívar de Salento. Va en coordenadas porque Google interpreta el texto
@@ -32,8 +34,9 @@ const mapaURL = `https://maps.google.com/maps?saddr=${PLAZA_SALENTO}&daddr=Las+A
   <!-- ORGANISMO: Hero -->
   <section class="hero" id="home">
     <div class="hero-texto">
-      <p class="rotulo">{t.hero.rotulo}</p>
+      {/* El rótulo va dentro del <h1> para que el titular lleve «Coffee tour en Salento» */}
       <h1 class="hero-titular">
+        <span class="rotulo hero-rotulo">{t.hero.rotulo}</span>
         {t.hero.titular.map(linea => <span set:html={linea} />)}
       </h1>
       <p class="hero-descripcion">{t.hero.descripcion}</p>
@@ -108,7 +111,7 @@ const mapaURL = `https://maps.google.com/maps?saddr=${PLAZA_SALENTO}&daddr=Las+A
         <p class="entrada">{t.tour.entrada}</p>
       </div>
       <p class="dato">
-        <span class="dato-cifra">{formatPrice(NEGOCIO.tour.precio, lang)}</span>
+        <span class="dato-cifra">{precioTour}</span>
         <span class="dato-etiqueta">{t.tour.precioEtiqueta}</span>
       </p>
       <ul class="lista-iconos">
@@ -185,6 +188,22 @@ const mapaURL = `https://maps.google.com/maps?saddr=${PLAZA_SALENTO}&daddr=Las+A
           <img class="transport-icon" src={transporte.icono} width="48" height="48" loading="lazy" alt="" />
           <h3 class="transport-titulo">{transporte.titulo}</h3>
           <p class="transport-desc">{transporte.texto}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- ORGANISMO: Antes de tu visita (05) -->
+  <section class="preguntas section-inner" id="preguntas" aria-labelledby="preguntas-titulo">
+    <div class="encabezado-seccion" data-revelar>
+      <p class="rotulo"><span class="rotulo-num">05</span>{t.preguntas.rotulo}</p>
+      <h2 class="titulo-seccion" id="preguntas-titulo" set:html={t.preguntas.titulo} />
+    </div>
+    <div class="preguntas-grid">
+      {t.preguntas.lista.map((p, i) => (
+        <article class="pregunta" data-revelar style={`--i: ${i % 2}`}>
+          <h3 class="pregunta-titulo">{p.pregunta}</h3>
+          <p class="pregunta-texto">{p.respuesta.replace('{precio}', precioTour)}</p>
         </article>
       ))}
     </div>

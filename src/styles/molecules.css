@@ -234,17 +234,28 @@
   height: var(--space-3xl);
   object-fit: contain;
 }
-.transport-item .transport-titulo {
+.transport-item .transport-titulo,
+.pregunta .pregunta-titulo {
   font-family: var(--fuente-titulo);
   font-weight: 500;
   font-size: var(--fs-card);
   line-height: 1.2;
   color: var(--color-oscuro);
 }
-.transport-item .transport-desc {
+.transport-item .transport-desc,
+.pregunta .pregunta-texto {
   font-size: var(--fs-ui);
   line-height: 1.65;
   color: var(--color-medio);
+}
+
+/* --- .pregunta (sección 05: misma línea superior que .transport-item, sin ícono) --- */
+.pregunta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-linea-fuerte);
 }
 
 /* --- .footer-brand --- */

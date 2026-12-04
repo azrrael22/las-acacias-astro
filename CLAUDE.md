@@ -24,7 +24,7 @@ Cloudflare Pages, con dos proyectos conectados al repo por la integración de Gi
 - `las-acacias` ← `master`: producción, con el dominio propio `www.acaciascoffeefarm.com` (Custom domains del proyecto; el CNAME `www` apunta a `las-acacias.pages.dev` con proxy). El dominio vive en dos sitios que deben coincidir: `site` en `astro.config.mjs` y ese dominio personalizado. El ápice `acaciascoffeefarm.com` no se sirve: un registro de relleno con proxy (`A @ 192.0.2.1`) y la Redirect Rule «Raíz a www» (`https://acaciascoffeefarm.com/*` → `https://www.acaciascoffeefarm.com/${1}`, 301, conserva la query) lo mandan a `www`. La regla solo cubre `https`: el `http` del ápice depende de «Usar siempre HTTPS» (SSL/TLS de la zona), que debe seguir activado.
 - `las-acacias-dev` ← `dev`: sin dominio propio. No le añadas un dominio personalizado.
 
-`public/_headers` pone `noindex` en las direcciones `*.pages.dev` de los dos proyectos; el dominio propio no lo lleva. El sitio se sirve en la raíz, por eso no hay `base` y las rutas absolutas (`/Imagenes/...`, `localizePath()`) funcionan tal cual. `package-lock.json` se versiona: el build de Cloudflare lo necesita.
+`public/_headers` pone `noindex` en las direcciones `*.pages.dev` de los dos proyectos (el dominio propio no lo lleva), caché de un año con `immutable` en `/_astro/*` (nombres con hash; `/Imagenes/` no lleva hash y se queda con la caché por defecto) y HSTS sin `includeSubDomains` en todo el sitio. El sitio se sirve en la raíz, por eso no hay `base` y las rutas absolutas (`/Imagenes/...`, `localizePath()`) funcionan tal cual. `package-lock.json` se versiona: el build de Cloudflare lo necesita.
 
 Producción estuvo antes en GitHub Pages. El dominio sigue verificado en GitHub (perfil → Settings → Pages) con el TXT `_github-pages-challenge-azrrael22` en Cloudflare DNS, y ese registro no se borra: si el DNS volviera a apuntar a GitHub sin verificación, otra cuenta podría reclamar el dominio. Tampoco se borra el proyecto `las-acacias` mientras `www` apunte a él.
 
@@ -63,6 +63,8 @@ Los recorridos salen por orden de llegada y según la disponibilidad de los guí
 
 El precio del tour (COP por persona) está en `NEGOCIO.tour.precio` (`src/data/contacto.ts`); la etiqueta de la tarifa, la duración y las formas de pago están en `src/i18n/inicio.ts`. El café del final se describe como «una taza de café al finalizar el tour», no como «degustación».
 
+La sección «05 Antes de tu visita» de la portada (`preguntas` en `inicio.ts`) solo repite datos ya publicados en la página, sin `FAQPage`; si cambia un dato del tour, cámbialo también allí. El precio llega como el marcador `{precio}`, que `index.astro` sustituye con `formatPrice(NEGOCIO.tour.precio, lang)`. El rótulo del hero va dentro del `<h1>` (`.hero-rotulo`) para que el titular diga «Coffee tour en Salento».
+
 ### Dirección visual: editorial de finca
 
 - Tipografía: **Fraunces** para titulares (su itálica marca el énfasis: `<em>` dentro de `.titulo-seccion` o `.hero-titular`), **Figtree** para interfaz y texto, y **Great Vibes** solo en el logotipo y la firma del footer. Se declaran en `fonts` de `astro.config.mjs` (API de fuentes de Astro: se descargan de Google en el build y se sirven desde el sitio; Fraunces pide el eje `opsz`) y `tokens.css` las usa como `var(--font-*)`. No vuelvas a enlazar `fonts.googleapis.com`.
@@ -82,7 +84,7 @@ tokens.css → atoms.css → molecules.css → organisms.css
 - **`tokens.css`**: única fuente de verdad para colores, tipografías, tamaños de fuente, espaciados, gaps, layout (`--max-width`, `--header-height`, etc.) y transiciones, todo como custom properties en `:root`. Nunca hardcodear un color, tamaño de fuente o espaciado en otro archivo: agrega o reutiliza un token.
 - **`atoms.css`**: reset base, `:focus-visible` global + clases de un solo elemento reutilizadas entre componentes (`.img-circular`, `.rotulo`, `.titulo-seccion`, `.nav-link`, `.enlace-flecha`, `.ornamento`, `.badge-item`, `.btn` con `.btn-primario`/`.btn-secundario`, `.btn-icono`, `.social-link`).
 - Espaciado en rejilla de 4px (`--space-xs` 4 … `--space-6xl` 96). Pesos 400–600 como máximo. El verde (`--color-verde`) es el único acento de acción; el azul cielo se reserva para la cabecera, los rótulos del footer y la firma. Movimiento con `--ease` y las duraciones `--dur-*`.
-- **`molecules.css`** / **`organisms.css`**: composiciones progresivamente más grandes; los nombres de clase de las secciones de página (`.hero`, `.datos-finca`, `.proceso`, `.coffee-tour`, `.adelanto-tienda`, `.como-llegar`, `.mision`, `.vision`, `.footer-grid`, etc.) viven aquí.
+- **`molecules.css`** / **`organisms.css`**: composiciones progresivamente más grandes; los nombres de clase de las secciones de página (`.hero`, `.datos-finca`, `.proceso`, `.coffee-tour`, `.adelanto-tienda`, `.como-llegar`, `.preguntas`, `.mision`, `.vision`, `.footer-grid`, etc.) viven aquí.
 - **`global.css`**: solo imports, media queries responsive (breakpoints en 1100px tablet y 700px móvil) y un par de utilidades transversales (revelado `[data-revelar]`, `.visually-hidden`, reset de `.footer-list`).
 - Los media queries responsive se centralizan al final de `global.css`, no dispersos por archivo de componente.
 
