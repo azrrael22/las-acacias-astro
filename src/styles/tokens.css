@@ -45,8 +45,6 @@
   --fs-card:      24px;
   --fs-panel:     28px;
   --fs-titulo-sm: 32px;
-  --fs-lg:        40px;
-  --fs-xl:        48px;
   --fs-firma:     26px;
 
   /* Display fluido (editorial): crece con el viewport entre un mínimo y un máximo */
@@ -87,6 +85,7 @@
   --alto-control-lg:  52px;
 
   /* --- Radios (anidado: interior = exterior − padding) --- */
+  --radius-xs:       4px;   /* opciones del menú de WhatsApp (8 − 4 de padding) */
   --radius-sm:       6px;
   --radius-control:  8px;
   --radius-foto:    12px;
