@@ -44,6 +44,12 @@ export function negocioJsonLd(lang: Lang, site: URL) {
           addressRegion: d.departamento,
           addressCountry: d.codigoPais,
         },
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: NEGOCIO.googleMaps.lat,
+          longitude: NEGOCIO.googleMaps.lng,
+        },
+        hasMap: NEGOCIO.googleMaps.url,
         openingHoursSpecification: [{
           '@type': 'OpeningHoursSpecification',
           dayOfWeek: DIAS,
@@ -57,7 +63,7 @@ export function negocioJsonLd(lang: Lang, site: URL) {
         isAccessibleForFree: false,
         publicAccess: true,
         availableLanguage: ['es', 'en'],
-        sameAs: [NEGOCIO.instagram.url, NEGOCIO.facebook.url],
+        sameAs: [NEGOCIO.instagram.url, NEGOCIO.facebook.url, NEGOCIO.googleMaps.url],
       },
       {
         '@type': 'WebSite',

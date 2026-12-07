@@ -36,9 +36,13 @@ export const NEGOCIO = {
   tour: { precio: 42000 }, // ← EDITAR PRECIO DEL TOUR AQUÍ
   instagram: { url: 'https://instagram.com/las_acacias_coffee_farm', usuario: '@las_acacias_coffee_farm' },
   facebook: { url: 'https://facebook.com/LasAcaciasCoffee', nombre: 'Las Acacias Coffee' },
-  // TODO: cuando se confirme la ficha de Google Business Profile, añadir aquí sus
-  // coordenadas y su enlace de Google Maps, y usarlos en src/data/schema.ts
-  // (`geo`, `hasMap` y `sameAs`).
+  /** Ficha de Google Business Profile: coordenadas de la finca y enlace de la ficha en Google Maps.
+   *  Los usa src/data/schema.ts (`geo`, `hasMap` y `sameAs`) */
+  googleMaps: {
+    lat: 4.6235581,
+    lng: -75.5892009,
+    url: 'https://maps.app.goo.gl/6EqsnjaFACkDRxz97',
+  },
 } as const;
 
 /** '573175336091' → '+57 317 533 6091' (móviles de Colombia) */
